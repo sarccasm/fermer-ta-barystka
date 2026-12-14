@@ -90,17 +90,14 @@
   .hero h1 em { color: var(--olive); font-style: italic; }
   .lead { font-size: clamp(1.12rem, 1.8vw, 1.3rem); color: var(--brown-soft); max-width: 36ch; margin-bottom: 40px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-  .hero-note {
-    position: relative; aspect-ratio: 4 / 5; border-radius: 240px 240px var(--radius) var(--radius);
-    background:
-      radial-gradient(circle at 30% 25%, rgba(163,165,117,.45), transparent 55%),
-      linear-gradient(160deg, #e9dcc3 0%, #d8c4a0 100%);
-    display: grid; place-items: center; text-align: center; padding: 40px;
-    border: 1px solid var(--line);
-    animation: rise 1.2s ease both;
+  .hero-photo {
+    border-radius: 240px 240px var(--radius) var(--radius);
+    overflow: hidden; aspect-ratio: 4 / 5; animation: rise 1.2s ease both;
+    box-shadow: 0 30px 60px -36px rgba(59,42,30,.5);
   }
-  .hero-note p { font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.3; color: var(--brown); }
-  .hero-note small { display: block; margin-top: 16px; font-family: var(--sans); font-style: normal; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brown-soft); }
+  .hero-photo img, .about-photo img, .card-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-photo { margin-top: 48px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; max-width: 420px; }
+  .card-photo { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; margin-bottom: 28px; }
 
   /* About */
   .about { background: var(--paper); padding: clamp(80px, 11vw, 140px) 0; border-block: 1px solid var(--line); }
@@ -177,7 +174,8 @@
   /* Responsive */
   @media (max-width: 960px) {
     .hero-grid, .about-grid, .contacts-grid { grid-template-columns: 1fr; gap: 50px; }
-    .hero-note { aspect-ratio: 16 / 11; border-radius: var(--radius); max-width: 620px; }
+    .hero-photo { aspect-ratio: 4 / 3; border-radius: var(--radius); max-width: 620px; }
+    .about-photo { max-width: none; aspect-ratio: 4 / 3; }
     .cards { grid-template-columns: 1fr; }
     .today-inner { grid-template-columns: 1fr; }
     nav ul { display: none; }
@@ -235,12 +233,9 @@
           <a class="btn btn-ghost btn-lg" href="https://maps.app.goo.gl/oULAxToVKALenS2M8" target="_blank" rel="noopener">Прокласти маршрут</a>
         </div>
       </div>
-      <div class="hero-note" aria-hidden="true">
-        <div>
-          <p>Кава, яку варять із увагою</p>
-          <small>Заходьте без поспіху</small>
-        </div>
-      </div>
+      <figure class="hero-photo">
+        <img src="images/croissant.jpg" width="640" height="640" alt="Круасан із салатом, яйцем і помідором">
+      </figure>
     </div>
   </section>
 
@@ -249,6 +244,9 @@
       <div class="reveal">
         <p class="eyebrow">Знайомство</p>
         <h2>Крамниця і кав'ярня в одному місці</h2>
+        <figure class="about-photo">
+          <img src="images/dessert.jpg" width="512" height="640" loading="lazy" alt="Десерт із полуницею і ківі серед зелені">
+        </figure>
       </div>
       <div class="reveal">
         <p class="big">«Фермер та баристка» поєднує чашку кави з товарами, які ми добираємо для вас.</p>
@@ -276,6 +274,9 @@
           </ul>
         </article>
         <article class="card reveal">
+          <div class="card-photo">
+            <img src="images/grapes.jpg" width="640" height="640" loading="lazy" alt="Свіжі зелені виноградини">
+          </div>
           <p class="num">02</p>
           <h3>Крамниця</h3>
           <ul>
